@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<mavlink>
+  <include>common.xml</include>
+  <version>3</version>
+  <dialect>100</dialect>
+
+  <enums>
+    <enum name="DUST_CHASSIS_MODE">
+      <description>Example custom enum for a wheeled robot chassis mode.</description>
+      <entry value="0" name="DUST_CHASSIS_MODE_MANUAL">
+        <description>Manual control mode.</description>
+      </entry>
+      <entry value="1" name="DUST_CHASSIS_MODE_AUTO">
+        <description>Autonomous mode.</description>
+      </entry>
+    </enum>
+  </enums>
+
+  <messages>
+    <message id="42000" name="DUST_CHASSIS_STATUS">
+      <description>Example custom status message for a wheeled robot.</description>
+      <field type="uint64_t" name="time_usec" units="us">Timestamp (synced to UNIX time or since system boot).</field>
+      <field type="uint8_t" name="mode" enum="DUST_CHASSIS_MODE">Current chassis mode.</field>
+      <field type="float" name="linear_speed" units="m/s">Robot forward speed.</field>
+      <field type="float" name="yaw_rate" units="rad/s">Robot yaw angular rate.</field>
+    </message>
+  </messages>
+</mavlink>
